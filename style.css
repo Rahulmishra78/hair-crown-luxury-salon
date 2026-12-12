@@ -72,6 +72,7 @@ img {
 
 .section {
   padding: var(--section-gap) 0;
+  scroll-margin-top: 84px;
 }
 
 .section-header {
@@ -195,6 +196,16 @@ img {
 
 .nav-links a:hover::after, .nav-links a.active::after {
   width: 100%;
+}
+
+.nav-links a.btn-primary,
+.nav-links a.btn-primary:hover,
+.nav-links a.btn-primary.active {
+  color: #fff;
+}
+
+.nav-links a.btn-primary::after {
+  display: none;
 }
 
 .hamburger {
@@ -336,6 +347,12 @@ img {
   overflow: hidden;
   transition: var(--transition-smooth);
   border: 1px solid rgba(206, 196, 204, 0.3);
+  cursor: pointer;
+}
+
+.service-card:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
 }
 
 .service-card:hover {
@@ -348,6 +365,7 @@ img {
   height: 240px;
   width: 100%;
   object-fit: cover;
+  cursor: pointer;
   transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
@@ -372,10 +390,39 @@ img {
 }
 
 .service-price {
+  display: block;
   font-family: var(--font-heading);
   font-size: 1.25rem;
   color: var(--color-secondary);
   font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.service-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-secondary);
+  padding-bottom: 3px;
+  transition: var(--transition-smooth);
+}
+
+.service-cta i {
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-cta {
+  color: var(--color-secondary);
+}
+
+.service-card:hover .service-cta i {
+  transform: translateX(4px);
 }
 
 /* --- Gallery Section --- */
@@ -493,6 +540,20 @@ img {
   border-radius: var(--border-radius-lg);
   box-shadow: 0 30px 60px rgba(0,0,0,0.15);
   color: var(--color-text-main);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.booking-form-wrap.highlight {
+  box-shadow: 0 0 0 3px var(--color-secondary-light), 0 30px 60px rgba(0,0,0,0.25);
+}
+
+.booking-status {
+  margin-top: 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  text-align: center;
+  min-height: 1.2em;
 }
 
 .booking-form-wrap h2 {
@@ -791,7 +852,7 @@ select.form-control {
     box-shadow: 0 10px 20px rgba(0,0,0,0.05);
   }
   
-  .nav-links.active { max-height: 400px; }
+  .nav-links.active { max-height: 520px; }
   .nav-links li { padding: 16px 0; border-bottom: 1px solid var(--color-border); }
   
   .about-grid, .booking-grid, .team-grid { grid-template-columns: 1fr; }

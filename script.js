@@ -107,13 +107,70 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- Interactive Service Cards -> Pre-fill & Scroll to Booking Form ---
+    const bookingSection = document.getElementById('booking');
+    const bookingServiceSelect = document.getElementById('bookingService');
+    const bookingNameInput = document.getElementById('bookingName');
+    const bookingFormWrap = document.querySelector('.booking-form-wrap');
+    const bookingStatus = document.getElementById('bookingStatus');
+
+    const selectServiceAndScroll = (serviceKey) => {
+        if (!bookingSection || !bookingServiceSelect) return;
+
+        const hasOption = Array.from(bookingServiceSelect.options).some(opt => opt.value === serviceKey);
+        if (hasOption) {
+            bookingServiceSelect.value = serviceKey;
+        }
+
+        if (bookingStatus) {
+            const selectedText = bookingServiceSelect.options[bookingServiceSelect.selectedIndex]?.text || '';
+            bookingStatus.textContent = selectedText ? `Selected: ${selectedText}` : '';
+        }
+
+        bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        if (bookingFormWrap) {
+            bookingFormWrap.classList.remove('highlight');
+            void bookingFormWrap.offsetWidth;
+            bookingFormWrap.classList.add('highlight');
+            setTimeout(() => bookingFormWrap.classList.remove('highlight'), 1800);
+        }
+
+        if (bookingNameInput) {
+            bookingNameInput.focus({ preventScroll: true });
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.service-card[data-service]');
+        if (card) {
+            selectServiceAndScroll(card.dataset.service);
+        }
+    });
+
+    document.querySelectorAll('.service-card[data-service]').forEach(card => {
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                selectServiceAndScroll(card.dataset.service);
+            }
+        });
+    });
+
     // --- Booking Form Submission ---
     const bookingForm = document.getElementById('bookingForm');
     if (bookingForm) {
         bookingForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            // Basic validation passed (handled by HTML required attrs)
-            alert('Thank you for booking with Hair Crown! We will contact you shortly to confirm your reservation.');
+            const customerName = bookingNameInput ? bookingNameInput.value.trim() : '';
+            const chosenService = bookingServiceSelect && bookingServiceSelect.selectedIndex > 0
+                ? bookingServiceSelect.options[bookingServiceSelect.selectedIndex].text
+                : 'your appointment';
+
+            const message = `Thank you${customerName ? `, ${customerName}` : ''}! Your reservation request for ${chosenService} has been received. Our concierge will confirm shortly.`;
+            if (bookingStatus) {
+                bookingStatus.textContent = message;
+            }
             bookingForm.reset();
         });
     }
